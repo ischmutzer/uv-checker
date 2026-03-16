@@ -9,4 +9,11 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  
+  @Get('send-msg')
+  async sendMsg(): Promise<{ message: string }> {
+    await this.appService.sendMsg();
+    return { message: 'Message sent' };
+  }
 }
